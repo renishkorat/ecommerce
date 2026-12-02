@@ -115,7 +115,7 @@ export default function Products() {
     setSearch("");
     setCategory("");
     setMaxPrice(highestPrice);
-    setSort("default");
+    setSort("default");    
   };
 
   if (loading) {
@@ -139,7 +139,7 @@ export default function Products() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
 
         {/* Sidebar Filters */}
-        <aside className="bg-white rounded-xl p-5 shadow-sm h-fit">
+        <aside className="bg-white rounded-xl p-5 shadow-sm h-fit sticky top-24 self-start">
 
           <h2 className="text-xl font-bold mb-5">
             Filters
