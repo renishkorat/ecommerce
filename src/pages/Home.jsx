@@ -19,20 +19,23 @@ export default function Home() {
 
 
      
+
 try {
   const response = await api.get("/db.json");
 
-  setProducts(response.data.product || []);
-  setCategories(response.data.categories || []);
+  console.log("FULL RESPONSE:", response.data);
+  console.log("PRODUCTS:", response.data.products);
+  console.log("CATEGORIES:", response.data.categories);
 
-  console.log("Products:", response.data.product);
-  console.log("Categories:", response.data.categories);
+  setProducts(response.data.products || []);
+  setCategories(response.data.categories || []);
 
 } catch (error) {
   console.error("API Error:", error);
 } finally {
   setLoading(false);
 }
+
 
 
       // try {
