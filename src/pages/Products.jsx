@@ -115,7 +115,8 @@ export default function Products() {
     setSearch("");
     setCategory("");
     setMaxPrice(highestPrice);
-    setSort("default");    
+    setSort("default");
+    
   };
 
   if (loading) {

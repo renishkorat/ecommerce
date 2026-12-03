@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { FiArrowRight, FiTruck, FiShield, FiHeadphones, } from "react-icons/fi";
+import {FiArrowRight,FiTruck,FiShield,FiHeadphones,} from "react-icons/fi";
 import api from "../services/api";
 import ProductCard from "../components/ProductCard";
 import Loader from "../components/Loader";
@@ -16,53 +16,31 @@ export default function Home() {
 
   useEffect(() => {
     const loadData = async () => {
+      try {
+        const [productRes, categoryRes] = await Promise.all([
+          api.get("/products"),
+          api.get("/categories"),
+        ]);
 
+        if (!Array.isArray(productRes.data) || !Array.isArray(categoryRes.data)) {
+          throw new Error("The API returned invalid product or category data");
+        }
 
-     
-
-try {
-  const response = await api.get("/db.json");
-
-  console.log("FULL RESPONSE:", response.data);
-  console.log("PRODUCTS:", response.data.products);
-  console.log("CATEGORIES:", response.data.categories);
-
-  setProducts(response.data.products || []);
-  setCategories(response.data.categories || []);
-
-} catch (error) {
-  console.error("API Error:", error);
-} finally {
-  setLoading(false);
-}
-
-
-
-      // try {
-      //   const [productRes, categoryRes] = await Promise.all([
-      //     api.get("/products"),
-      //     api.get("/categories"),
-      //   ]);
-
-      //   if (!Array.isArray(productRes.data) || !Array.isArray(categoryRes.data)) {
-      //     throw new Error("The API returned invalid product or category data");
-      //   }
-
-      //   setProducts(productRes.data);
-      //   setCategories(categoryRes.data);
-      // } catch (error) {
-      //   console.error("Unable to load products:", error);
-      // } finally {
-      //   setLoading(false);
-      // }
+        setProducts(productRes.data);
+        setCategories(categoryRes.data);
+      } catch (error) {
+        console.error("Unable to load products:", error);
+      } finally {
+        setLoading(false);
+      }
     };
 
     loadData();
-    const interval = setInterval(() => {
-      loadData();
-    }, 5000);
+     const interval = setInterval(() => {
+    loadData();
+  }, 5000);
 
-    return () => clearInterval(interval);
+  return () => clearInterval(interval);
   }, []);
 
   const filteredProducts = products.filter((product) => {

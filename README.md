@@ -4,7 +4,8 @@ A modern, responsive E-commerce website built using **React.js, Tailwind CSS, an
 
 ## 🌐 Live Demo
 
-**Live Website:** https://ecommerce-gules-nu-73.vercel.app/
+**Live Website:** YOUR_VERCEL_DEPLOYMENT_URL
+
 ## ✨ Features
 
 ### 👤 User Features
@@ -102,6 +103,9 @@ ShopEase/
 │   ├── services/
 │   │   └── api.js
 │   │
+│   ├── styles/
+│   │   └── (Custom CSS files, if any)
+│   │
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
@@ -134,7 +138,6 @@ cd ShopEase
 
 ```bash
 npm install
-npm install json server
 ```
 
 ### 4. Start JSON Server
@@ -149,7 +152,6 @@ Open another terminal and run:
 
 ```bash
 npm run dev
-npm run server
 ```
 
 Open your browser:
@@ -208,3 +210,29 @@ Password: user123
 Email: admin@gmail.com
 Password: admin123
 ```
+
+*Note: Demo accounts must be configured in your JSON Server database. These credentials are examples and should be changed if your database uses different values.*
+
+## 🚀 Deployment
+
+The frontend and API functions are deployed using **Vercel**. Product and category data are served from `db.json`; check `/api/products` and `/api/categories` to verify the deployed API.
+
+**Live Project:** YOUR_VERCEL_DEPLOYMENT_URL
+
+> **Important:** Vercel serverless functions do not persist changes to `db.json`. Use a persistent database and hosted backend before relying on live admin edits, orders, carts, or user changes.
+
+## 🎯 Project Purpose
+
+This project was developed to practice and improve practical frontend development skills, including:
+
+- React Components and Props
+- State Management using Context API
+- React Router DOM
+- API Integration using Axios
+- CRUD Operations
+- User Authentication
+- Admin Dashboard
+- Responsive UI Design
+- Frontend Deployment using Vercel
+
+##

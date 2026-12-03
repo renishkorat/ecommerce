@@ -264,7 +264,19 @@
       "id": "k2V4f1d"
     }
   ],
-  "cart": [],
+  "cart": [
+    {
+      "userId": "2",
+      "productId": "1",
+      "title": "Wireless Bluetooth Headphones",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700",
+      "price": 2999,
+      "discount": 25,
+      "stock": 27,
+      "quantity": 1,
+      "id": 1
+    }
+  ],
   "wishlist": [],
   "orders": [],
   "deals": [
